@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3B4A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>La Isla Bonita Budget</title>
+<style>
+:root{--bg:#E9F6F5;--card:#fff;--ink:#0B3B4A;--mute:#55767F;--teal:#0E8C97;--deep:#0B3B4A;--gold:#F2A93B;--line:#CBE3E2;
+--ok:#1F9D78;--warn:#D98A12;--over:#D6457A;--info:#2F6FB0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,var(--deep),var(--teal));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 34px;display:flex;justify-content:space-between;align-items:center;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q150 0 300 20 T600 20 T900 20 T1200 20 V40 H0Z' fill='%23E9F6F5'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+header h1{margin:0;font:italic 700 28px Georgia,serif}
+header small{display:block;color:#BFE8E6;font-size:13px;margin-top:2px}
+header button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:8px;padding:6px 12px;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:16px}
+h2{font:600 20px Georgia,serif;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font:600 22px Georgia,serif;overflow-wrap:anywhere}
+.stat span{color:var(--mute);font-size:14px}
+.net{border-left:8px solid var(--ok);margin-top:10px}
+.net.neg{border-left-color:var(--over)}
+.net b{font-size:30px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;width:100%;text-align:left;font:inherit;color:inherit;display:block}
+button.row{cursor:pointer}
+.row .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row .top b{font-size:17px}
+.row p{margin:2px 0;color:var(--mute);font-size:14px}
+.prog{height:10px;background:#E3EFEE;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;border-radius:99px;background:var(--c,var(--ok))}
+.ok{--c:var(--ok)}.warn{--c:var(--warn)}.over{--c:var(--over)}.info{--c:var(--info)}
+.tag{color:var(--c);font-weight:600}
+.pos{color:var(--ok)}.neg{color:var(--over)}
+button.b,.chip{font:inherit;border-radius:8px;padding:8px 14px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button.b.alt{background:#fff;color:var(--teal)}
+button.b.del{background:#fff;color:var(--over);border-color:var(--over)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:4px}
+.chip{background:#fff;color:var(--ink);border-color:var(--line);white-space:nowrap;padding:6px 14px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:14px 4px;font:inherit;color:var(--mute);cursor:pointer}
+nav button.on{color:var(--teal);font-weight:700;box-shadow:inset 0 3px var(--gold)}
+.empty{color:var(--mute);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+dialog{border:0;border-radius:14px;padding:18px;width:min(92vw,420px);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog h3{margin:0 0 12px;font:600 20px Georgia,serif}
+label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:3px;background:#fff;color:var(--ink)}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.dacts{display:flex;gap:8px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.auth{max-width:380px;margin:24px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.auth h2{margin-top:0}
+body.out nav,body.out #setBtn{display:none}
+</style>
+</head>
+<body>
+<header><div><h1 id="hname">La Isla Bonita</h1><small>Resort budget</small></div><button id="setBtn">Settings</button></header>
+<main id="app"></main>
+<nav>
+<button data-tab="home" class="on">Dashboard</button>
+<button data-tab="plan">Budget</button>
+<button data-tab="rec">Records</button>
+</nav>
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+
+const cfg = window.APP_CONFIG || {};
+const configured = cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes('YOUR-PROJECT') && cfg.SUPABASE_ANON_KEY && !cfg.SUPABASE_ANON_KEY.includes('YOUR-');
+const sb = configured && window.supabase ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+
+const SEED = [
+  ['Room Bookings', 'income', 600000], ['Restaurant & Bar', 'income', 150000], ['Spa & Activities', 'income', 80000], ['Events & Tours', 'income', 70000],
+  ['Salaries & Wages', 'expense', 300000], ['Food & Beverage Supplies', 'expense', 120000], ['Utilities', 'expense', 90000],
+  ['Housekeeping Supplies', 'expense', 40000], ['Maintenance & Repairs', 'expense', 60000], ['Marketing', 'expense', 50000], ['Taxes & Licenses', 'expense', 35000]
+];
+const SKEY = 'isla-settings';
+let local = { name: 'La Isla Bonita', cur: '₱' };
+try { Object.assign(local, JSON.parse(localStorage.getItem(SKEY)) || {}); } catch (e) {}
+const saveLocal = () => { try { localStorage.setItem(SKEY, JSON.stringify(local)); } catch (e) {} };
+
+let S = { lines: [], tx: [] }, user = null;
+const fl = r => ({ id: r.id, name: r.name, type: r.type, planned: Number(r.planned) });
+const ft = r => ({ id: r.id, lineId: r.line_id, amount: Number(r.amount), date: r.date, note: r.note || '' });
+const money = n => (n < 0 ? '-' : '') + local.cur + Math.abs(Number(n)).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const line = id => S.lines.find(l => l.id === id);
+
+let tab = 'home', month = today().slice(0, 7), planFilter = 'all';
+const monthTx = () => S.tx.filter(t => t.date.startsWith(month));
+const actual = id => monthTx().filter(t => t.lineId === id).reduce((a, t) => a + t.amount, 0);
+const sum = (type, fn) => S.lines.filter(l => l.type === type).reduce((a, l) => a + fn(l), 0);
+const pctOf = (a, p) => p > 0 ? Math.round(a / p * 100) : (a > 0 ? 100 : 0);
+const statusOf = (l, a) => {
+  const p = pctOf(a, l.planned);
+  if (l.type === 'income') return p >= 100 ? 'ok' : 'info';
+  return p > 100 ? 'over' : p >= 80 ? 'warn' : 'ok';
+};
+const bar = (p, c) => `<div class="prog ${c}"><i style="width:${Math.min(p, 100)}%"></i></div>`;
+const monthLabel = m => new Date(m + '-01T00:00:00').toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3200);
+}
+// Throws (and shows the message) when Supabase returns an error
+function chk(res) { if (res.error) { toast(res.error.message); throw res.error; } return res.data; }
+function dlg(html, ok) {
+  const d = $('#dlg'); d.innerHTML = '<form id="f">' + html + '</form>'; d.showModal();
+  const f = $('#f');
+  f.onsubmit = async e => {
+    e.preventDefault();
+    try { if ((await ok(Object.fromEntries(new FormData(f)))) !== false) d.close(); } catch (err) {}
+  };
+  f.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close());
+}
+
+function render() {
+  $('#hname').textContent = local.name;
+  document.title = local.name + ' Budget';
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $('#app').innerHTML = tab === 'home' ? viewHome() : tab === 'plan' ? viewPlan() : viewRec();
+}
+
+const monthPicker = () => `<label style="margin:0">Month<input type="month" id="mo" value="${month}"></label>`;
+
+function viewHome() {
+  const pi = sum('income', l => l.planned), ai = sum('income', l => actual(l.id));
+  const pe = sum('expense', l => l.planned), ae = sum('expense', l => actual(l.id));
+  const net = ai - ae, pnet = pi - pe, used = pctOf(ae, pe);
+  const over = S.lines.filter(l => l.type === 'expense' && actual(l.id) > l.planned);
+  const spend = S.lines.filter(l => l.type === 'expense' && actual(l.id) > 0).sort((a, b) => actual(b.id) - actual(a.id));
+  return `${monthPicker()}
+  <h2>${monthLabel(month)}</h2>
+  <div class="grid">
+    <div class="stat"><span>Expected income</span><b>${money(pi)}</b></div>
+    <div class="stat"><span>Income so far</span><b class="pos">${money(ai)}</b></div>
+    <div class="stat"><span>Expense budget</span><b>${money(pe)}</b></div>
+    <div class="stat"><span>Spent so far</span><b class="neg">${money(ae)}</b></div>
+  </div>
+  <div class="stat net ${net < 0 ? 'neg' : ''}"><span>Net so far (income minus spending)</span><b>${money(net)}</b><span>Planned net: ${money(pnet)}</span></div>
+  <div class="stat" style="margin-top:10px"><div class="bar"><span>Expense budget used</span><b style="font-size:20px">${used}%</b></div>${bar(used, used > 100 ? 'over' : used >= 80 ? 'warn' : 'ok')}
+  <span>${pe - ae >= 0 ? money(pe - ae) + ' left to spend' : money(ae - pe) + ' over the total budget'}</span></div>
+  <h2>Over budget</h2>
+  ${over.length ? over.map(l => `<div class="row"><div class="top"><b>${esc(l.name)}</b><span class="neg">${money(actual(l.id) - l.planned)} over</span></div><p>Spent ${money(actual(l.id))} of ${money(l.planned)}</p></div>`).join('') : '<div class="empty">No category is over budget this month.</div>'}
+  <h2>Where the money went</h2>
+  ${spend.length ? spend.map(l => { const a = actual(l.id), p = Math.round(a / ae * 100); return `<div class="row"><div class="top"><b>${esc(l.name)}</b><span>${money(a)}</span></div>${bar(p, 'info')}<p>${p}% of spending</p></div>`; }).join('') : '<div class="empty">No expenses recorded for this month. Add one in Records.</div>'}`;
+}
+
+function planRow(l) {
+  const a = actual(l.id), p = pctOf(a, l.planned), c = statusOf(l, a), inc = l.type === 'income';
+  const diff = inc ? a - l.planned : l.planned - a;
+  const note = inc ? (diff >= 0 ? money(diff) + ' above target' : money(-diff) + ' to reach target')
+                   : (diff >= 0 ? money(diff) + ' left' : money(-diff) + ' over budget');
+  return `<button class="row" data-act="editline" data-id="${l.id}"><div class="top"><b>${esc(l.name)}</b><span class="tag ${c}">${p}%</span></div>
+  ${bar(p, c)}<p>${inc ? 'Earned' : 'Spent'} ${money(a)} of ${money(l.planned)} · ${note}</p></button>`;
+}
+
+function viewPlan() {
+  const list = S.lines.filter(l => planFilter === 'all' || l.type === planFilter);
+  const chip = (v, t) => `<button class="chip ${planFilter === v ? 'on' : ''}" data-f="${v}">${t}</button>`;
+  return `<div class="bar"><h2 style="margin:0">Budget plan</h2><button class="b" data-act="addline">Add item</button></div>
+  <p style="color:var(--mute);margin:6px 0 0">Planned amounts are per month. Progress shows ${monthLabel(month)}.</p>
+  ${monthPicker()}
+  <div class="chips">${chip('all', 'All')}${chip('income', 'Income')}${chip('expense', 'Expenses')}</div>
+  ${list.length ? list.map(planRow).join('') : '<div class="empty">Nothing here yet. Add an income or expense item to start planning.</div>'}`;
+}
+
+function viewRec() {
+  const list = monthTx().sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="bar"><h2 style="margin:0">Records</h2><button class="b" data-act="addtx">Add record</button></div>
+  ${monthPicker()}
+  <div style="height:12px"></div>
+  ${list.length ? list.map(t => { const l = line(t.lineId); const inc = l && l.type === 'income';
+    return `<div class="row"><div class="top"><b>${esc(l ? l.name : 'Deleted item')}</b><b class="${inc ? 'pos' : 'neg'}">${inc ? '+' : '-'}${money(t.amount)}</b></div>
+    <p>${t.date}${t.note ? ' · ' + esc(t.note) : ''}</p><div class="acts"><button class="b del" data-act="deltx" data-id="${t.id}">Delete</button></div></div>`; }).join('')
+    : '<div class="empty">No records for this month. Tap Add record when you earn or spend money.</div>'}`;
+}
+
+function lineForm(l) {
+  l = l || { name: '', type: 'expense', planned: '' };
+  return `<h3>${l.id ? 'Edit item' : 'Add budget item'}</h3>
+  <label>Name<input name="name" required value="${esc(l.name)}"></label>
+  <label>Type<select name="type"><option value="income" ${l.type === 'income' ? 'selected' : ''}>Income</option><option value="expense" ${l.type === 'expense' ? 'selected' : ''}>Expense</option></select></label>
+  <label>Planned amount per month<input name="planned" type="number" min="0" step="any" required value="${l.planned}"></label>
+  <div class="dacts">${l.id ? `<button type="button" class="b del" data-act="delline" data-id="${l.id}">Delete</button>` : ''}
+  <button type="button" class="b alt" data-x>Cancel</button><button class="b">Save item</button></div>`;
+}
+
+const actions = {
+  addline() {
+    dlg(lineForm(), async d => {
+      const r = chk(await sb.from('budget_lines').insert({ name: d.name.trim(), type: d.type, planned: +d.planned }).select().single());
+      S.lines.push(fl(r)); render(); toast('Item added.');
+    });
+  },
+  editline(id) {
+    const l = line(id);
+    dlg(lineForm(l), async d => {
+      const r = chk(await sb.from('budget_lines').update({ name: d.name.trim(), type: d.type, planned: +d.planned }).eq('id', id).select().single());
+      Object.assign(l, fl(r)); render(); toast('Item saved.');
+    });
+  },
+  async delline(id) {
+    if (!confirm('Delete this item and all its records?')) return;
+    chk(await sb.from('budget_lines').delete().eq('id', id));
+    S.lines = S.lines.filter(l => l.id !== id); S.tx = S.tx.filter(t => t.lineId !== id);
+    $('#dlg').close(); render();
+  },
+  addtx() {
+    if (!S.lines.length) { toast('Add a budget item first.'); return; }
+    const opt = type => S.lines.filter(l => l.type === type).map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('');
+    dlg(`<h3>Add record</h3>
+    <label>Item<select name="lineId"><optgroup label="Expenses">${opt('expense')}</optgroup><optgroup label="Income">${opt('income')}</optgroup></select></label>
+    <label>Amount<input name="amount" type="number" min="0.01" step="any" required></label>
+    <label>Date<input name="date" type="date" required value="${month === today().slice(0, 7) ? today() : month + '-01'}"></label>
+    <label>Note (optional)<input name="note" maxlength="60"></label>
+    <div class="dacts"><button type="button" class="b alt" data-x>Cancel</button><button class="b">Save record</button></div>`, async d => {
+      const r = chk(await sb.from('records').insert({ line_id: d.lineId, amount: +d.amount, date: d.date, note: d.note.trim() }).select().single());
+      S.tx.push(ft(r)); month = d.date.slice(0, 7); render(); toast('Record saved.');
+    });
+  },
+  async deltx(id) {
+    if (!confirm('Delete this record?')) return;
+    chk(await sb.from('records').delete().eq('id', id));
+    S.tx = S.tx.filter(t => t.id !== id); render();
+  }
+};
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]');
+  if (a && actions[a.dataset.act]) { Promise.resolve(actions[a.dataset.act](a.dataset.id)).catch(() => {}); return; }
+  const f = e.target.closest('[data-f]');
+  if (f) { planFilter = f.dataset.f; render(); return; }
+  const t = e.target.closest('nav button');
+  if (t) { tab = t.dataset.tab; render(); window.scrollTo(0, 0); }
+});
+document.addEventListener('change', e => { if (e.target.id === 'mo' && e.target.value) { month = e.target.value; render(); } });
+
+async function seedLines() {
+  const rows = chk(await sb.from('budget_lines').insert(SEED.map(([name, type, planned]) => ({ name, type, planned }))).select());
+  S.lines = rows.map(fl);
+}
+
+$('#setBtn').onclick = () => {
+  dlg(`<h3>Settings</h3>
+  <p style="color:var(--mute);margin:0">Signed in as ${esc(user ? user.email : '')}</p>
+  <label>Resort name<input name="name" required value="${esc(local.name)}"></label>
+  <label>Currency symbol<input name="cur" maxlength="4" required value="${esc(local.cur)}"></label>
+  <div class="acts"><button type="button" class="b alt" id="smp">Load sample records</button><button type="button" class="b alt" id="exp">Download backup</button>
+  <button type="button" class="b alt" id="out">Sign out</button><button type="button" class="b del" id="rst">Reset all data</button></div>
+  <div class="dacts"><button type="button" class="b alt" data-x>Close</button><button class="b">Save</button></div>`, d => {
+    local.name = d.name.trim(); local.cur = d.cur.trim(); saveLocal(); render();
+  });
+  $('#smp').onclick = async () => {
+    try {
+      const rows = [];
+      S.lines.forEach((l, i) => [[.35, '05'], [i % 4 === 2 ? .8 : .3, '12']].forEach(([f, day]) =>
+        rows.push({ line_id: l.id, amount: Math.round(l.planned * f), date: month + '-' + day, note: 'Sample' })));
+      const added = chk(await sb.from('records').insert(rows).select());
+      S.tx.push(...added.map(ft)); $('#dlg').close(); render(); toast('Sample records added for ' + monthLabel(month) + '.');
+    } catch (e) {}
+  };
+  $('#exp').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
+    a.download = 'budget-backup-' + today() + '.json'; a.click();
+  };
+  $('#out').onclick = async () => { await sb.auth.signOut(); $('#dlg').close(); S = { lines: [], tx: [] }; user = null; showAuth(); };
+  $('#rst').onclick = async () => {
+    if (!confirm('Erase all your items and records and start over?')) return;
+    try {
+      chk(await sb.from('budget_lines').delete().not('id', 'is', null));
+      S.tx = []; await seedLines(); $('#dlg').close(); render();
+    } catch (e) {}
+  };
+};
+
+function showSetup() {
+  document.body.classList.add('out');
+  $('#app').innerHTML = `<div class="auth"><h2>Almost ready</h2><p>The app can’t reach Supabase yet. Open <b>config.js</b>, paste your Supabase project URL and anon key, then upload it again. Make sure you also ran <b>supabase-setup.sql</b> in the Supabase SQL Editor.</p></div>`;
+}
+
+function showAuth() {
+  document.body.classList.add('out');
+  $('#app').innerHTML = `<form class="auth" id="af"><h2>Sign in</h2>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label>Password<input name="password" type="password" minlength="6" required autocomplete="current-password"></label>
+  <div class="dacts" style="justify-content:flex-start"><button class="b">Sign in</button><button type="button" class="b alt" id="su">Create account</button></div></form>`;
+  const form = $('#af');
+  const creds = () => Object.fromEntries(new FormData(form));
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const { error } = await sb.auth.signInWithPassword(creds());
+    if (error) toast(error.message); else start();
+  };
+  $('#su').onclick = async () => {
+    if (!form.reportValidity()) return;
+    const { data, error } = await sb.auth.signUp(creds());
+    if (error) toast(error.message);
+    else if (data.session) start();
+    else toast('Account created. Check your email to confirm it, then sign in.');
+  };
+}
+
+async function loadAll() {
+  const lines = chk(await sb.from('budget_lines').select('*').order('created_at'));
+  S.lines = lines.map(fl);
+  if (!S.lines.length) await seedLines();
+  S.tx = chk(await sb.from('records').select('*')).map(ft);
+}
+
+async function start() {
+  if (!sb) { showSetup(); return; }
+  const { data } = await sb.auth.getSession();
+  if (!data.session) { showAuth(); return; }
+  user = data.session.user;
+  try { await loadAll(); document.body.classList.remove('out'); render(); }
+  catch (e) { $('#app').innerHTML = '<div class="auth"><h2>Can’t load data</h2><p>Check that you ran supabase-setup.sql and that your URL and key in config.js are correct. Then refresh.</p></div>'; }
+}
+
+start();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

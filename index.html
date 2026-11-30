@@ -3,73 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B3B4A">
+<meta name="theme-color" content="#0A2F3F">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <title>La Isla Bonita Budget</title>
 <style>
-:root{--bg:#E9F6F5;--card:#fff;--ink:#0B3B4A;--mute:#55767F;--teal:#0E8C97;--deep:#0B3B4A;--gold:#F2A93B;--line:#CBE3E2;
---ok:#1F9D78;--warn:#D98A12;--over:#D6457A;--info:#2F6FB0}
+:root{--bg:#EEF4F6;--card:#fff;--ink:#0F1F2C;--mute:#6B7F8A;--teal:#0E8C97;--deep:#0A2F3F;--aqua:#2AB7B0;--gold:#F2A93B;--line:#E4ECEE;
+--ok:#16A37F;--warn:#E59A0F;--over:#E5484D;--info:#3B82F6;--shadow:0 2px 4px #0b2a3a0a,0 10px 28px #0b2a3a17;--tint:#0E8C9714}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1419;--card:#131F27;--ink:#E8F1F4;--mute:#8DA3AD;--line:#1F313C;--shadow:0 2px 4px #0006;--tint:#0E8C9726}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-header{background:linear-gradient(135deg,var(--deep),var(--teal));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 34px;display:flex;justify-content:space-between;align-items:center;position:relative}
-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q150 0 300 20 T600 20 T900 20 T1200 20 V40 H0Z' fill='%23E9F6F5'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
-header h1{margin:0;font:italic 700 28px Georgia,serif}
-header small{display:block;color:#BFE8E6;font-size:13px;margin-top:2px}
-header button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:8px;padding:6px 12px;font-size:14px}
-main{max-width:720px;margin:0 auto;padding:16px}
-h2{font:600 20px Georgia,serif;margin:22px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.stat b{display:block;font:600 22px Georgia,serif;overflow-wrap:anywhere}
-.stat span{color:var(--mute);font-size:14px}
-.net{border-left:8px solid var(--ok);margin-top:10px}
-.net.neg{border-left-color:var(--over)}
-.net b{font-size:30px}
-.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;width:100%;text-align:left;font:inherit;color:inherit;display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+header{position:relative;background:linear-gradient(160deg,var(--deep),var(--teal));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 22px 74px;display:flex;justify-content:space-between;align-items:flex-start;border-radius:0 0 34px 34px;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff0d 0 1px,transparent 1px 38px),repeating-linear-gradient(-45deg,#ffffff0d 0 1px,transparent 1px 38px)}
+header>*{position:relative}
+header small{display:block;color:#BFE8E6;font-size:13px}
+header h1{margin:4px 0 0;font:700 28px system-ui,sans-serif;letter-spacing:-.6px}
+header button{background:#ffffff26;border:0;color:#fff;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+header button svg{width:22px;height:22px;fill:currentColor}
+main{max-width:720px;margin:-48px auto 0;padding:0 16px 18px;position:relative}
+h2{font:700 18px system-ui,sans-serif;letter-spacing:-.2px;margin:26px 0 12px}
+.mp{background:var(--card);border-radius:24px;padding:6px 16px 14px;box-shadow:var(--shadow)}
+.mp label{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.stat{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.stat b{display:block;font:700 21px system-ui,sans-serif;letter-spacing:-.4px;overflow-wrap:anywhere;margin-top:2px}
+.stat span{color:var(--mute);font-size:13px}
+.hero{background:linear-gradient(135deg,var(--teal),var(--aqua));color:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-top:14px}
+.hero.neg{background:linear-gradient(135deg,#B8344A,#E5636B)}
+.hero>span{opacity:.85;font-size:14px}
+.hero>b{display:block;font-size:34px;letter-spacing:-1px;margin:2px 0 16px;overflow-wrap:anywhere}
+.hsub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#ffffff26;border-radius:16px;padding:12px}
+.hsub small{display:block;opacity:.8;font-size:12px}
+.hsub strong{font-size:14px;overflow-wrap:anywhere}
+.row{background:var(--card);border-radius:22px;padding:14px 16px;margin-bottom:12px;width:100%;text-align:left;font:inherit;color:inherit;display:block;border:0;box-shadow:var(--shadow)}
+.row.f{display:flex;gap:12px;align-items:flex-start}
+.rb{flex:1;min-width:0}
 button.row{cursor:pointer}
+button.row:active{transform:scale(.99)}
+.ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--c,var(--info));background:color-mix(in srgb,var(--c,var(--info)) 15%,transparent)}
 .row .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.row .top b{font-size:17px}
-.row p{margin:2px 0;color:var(--mute);font-size:14px}
-.prog{height:10px;background:#E3EFEE;border-radius:99px;overflow:hidden;margin:8px 0 4px}
-.prog i{display:block;height:100%;border-radius:99px;background:var(--c,var(--ok))}
+.row .top b{font-size:16px}
+.row p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:9px 0 6px}
+.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--ok)) 65%,#fff),var(--c,var(--ok)))}
 .ok{--c:var(--ok)}.warn{--c:var(--warn)}.over{--c:var(--over)}.info{--c:var(--info)}
-.tag{color:var(--c);font-weight:600}
+.tag{color:var(--c);font-weight:700;font-size:13px;background:color-mix(in srgb,var(--c) 14%,transparent);padding:2px 10px;border-radius:99px}
 .pos{color:var(--ok)}.neg{color:var(--over)}
-button.b,.chip{font:inherit;border-radius:8px;padding:8px 14px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
-button.b.alt{background:#fff;color:var(--teal)}
-button.b.del{background:#fff;color:var(--over);border-color:var(--over)}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:4px}
-.chip{background:#fff;color:var(--ink);border-color:var(--line);white-space:nowrap;padding:6px 14px}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.b,.chip{font:700 13px system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;border-radius:99px;padding:11px 20px;border:0;background:linear-gradient(135deg,var(--teal),#0B6F7A);color:#fff;cursor:pointer}
+button.b.alt{background:var(--tint);color:var(--teal)}
+button.b.del{background:#E5484D1A;color:var(--over)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px 0;padding-bottom:4px}
+.chip{background:var(--card);color:var(--mute);white-space:nowrap;padding:9px 18px;box-shadow:var(--shadow)}
+.chip.on{background:var(--ink);color:var(--bg)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;padding:14px 4px;font:inherit;color:var(--mute);cursor:pointer}
-nav button.on{color:var(--teal);font-weight:700;box-shadow:inset 0 3px var(--gold)}
-.empty{color:var(--mute);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px}
-dialog{border:0;border-radius:14px;padding:18px;width:min(92vw,420px);color:var(--ink)}
-dialog::backdrop{background:#0008}
-dialog h3{margin:0 0 12px;font:600 20px Georgia,serif}
-label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
-input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:3px;background:#fff;color:var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:28px 28px 0 0;display:flex;justify-content:space-around;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #0b2a3a1f}
+nav button{background:none;border:0;padding:0;font:600 11px system-ui;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:80px}
+nav button svg{width:44px;height:34px;padding:6px 11px;border-radius:99px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--teal)}
+nav button.on svg{background:linear-gradient(135deg,var(--teal),var(--aqua));color:#fff}
+.empty{color:var(--mute);padding:20px;text-align:center;border:2px dashed var(--line);border-radius:22px}
+dialog{border:0;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto auto 0;background:var(--card);color:var(--ink);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+dialog::backdrop{background:#050f1499}
+dialog h3{margin:0 0 6px;font:700 20px system-ui,sans-serif;letter-spacing:-.3px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:12px}
+input,select{width:100%;font:16px system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;margin-top:5px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{border-color:var(--teal);outline:0}
 .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.dacts{display:flex;gap:8px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.dacts{display:flex;gap:8px;margin-top:18px;justify-content:flex-end;flex-wrap:wrap}
+body.out{background:linear-gradient(165deg,var(--deep),var(--teal) 65%,var(--aqua));min-height:100vh;padding-bottom:0}
+body.out header,body.out nav{display:none}
+body.out main{margin-top:0}
+.auth{max-width:340px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top)) 8px 32px;color:#fff;text-align:center}
+.auth .logo{width:84px;height:84px;margin:0 auto 18px;border-radius:26px;background:#fff;display:grid;place-items:center}
+.auth .logo svg{width:52px;height:52px}
+.auth h1{font:700 28px system-ui,sans-serif;letter-spacing:-.5px;margin:0 0 28px}
+.auth h2{margin-top:0}
+.auth input{background:none;border:0;border-bottom:1.5px solid #ffffff80;border-radius:0;color:#fff;margin:0 0 18px;padding:12px 2px;text-align:left}
+.auth input::placeholder{color:#ffffffb8}
+.auth input:focus{border-bottom-color:#fff}
+.auth .b{width:100%;background:#fff;color:var(--deep);margin-top:8px}
+.auth .b.ghost{background:none;border:2px solid #fff;color:#fff;margin-top:12px}
+.auth p{opacity:.9}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;font-size:14px;z-index:9}
 #toast.show{opacity:1}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.auth{max-width:380px;margin:24px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
-.auth h2{margin-top:0}
-body.out nav,body.out #setBtn{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><div><h1 id="hname">La Isla Bonita</h1><small>Resort budget</small></div><button id="setBtn">Settings</button></header>
+<header><div><small id="hsub">La Isla Bonita</small><h1 id="hname">Dashboard</h1></div><button id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></header>
 <main id="app"></main>
 <nav>
-<button data-tab="home" class="on">Dashboard</button>
-<button data-tab="plan">Budget</button>
-<button data-tab="rec">Records</button>
+<button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Dashboard</span></button>
+<button data-tab="plan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg><span>Budget</span></button>
+<button data-tab="rec"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Records</span></button>
 </nav>
 <dialog id="dlg"></dialog>
 <div id="toast"></div>
@@ -130,13 +158,15 @@ function dlg(html, ok) {
 }
 
 function render() {
-  $('#hname').textContent = local.name;
+  const titles = { home: 'Dashboard', plan: 'Budget plan', rec: 'Records' };
+  $('#hname').textContent = titles[tab];
+  $('#hsub').textContent = local.name;
   document.title = local.name + ' Budget';
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   $('#app').innerHTML = tab === 'home' ? viewHome() : tab === 'plan' ? viewPlan() : viewRec();
 }
 
-const monthPicker = () => `<label style="margin:0">Month<input type="month" id="mo" value="${month}"></label>`;
+const monthPicker = () => `<div class="mp"><label>Month<input type="month" id="mo" value="${month}"></label></div>`;
 
 function viewHome() {
   const pi = sum('income', l => l.planned), ai = sum('income', l => actual(l.id));
@@ -146,13 +176,12 @@ function viewHome() {
   const spend = S.lines.filter(l => l.type === 'expense' && actual(l.id) > 0).sort((a, b) => actual(b.id) - actual(a.id));
   return `${monthPicker()}
   <h2>${monthLabel(month)}</h2>
+  <div class="hero ${net < 0 ? 'neg' : ''}"><span>Net this month</span><b>${money(net)}</b>
+    <div class="hsub"><div><small>Income</small><strong>${money(ai)}</strong></div><div><small>Spent</small><strong>${money(ae)}</strong></div><div><small>Planned net</small><strong>${money(pnet)}</strong></div></div></div>
   <div class="grid">
     <div class="stat"><span>Expected income</span><b>${money(pi)}</b></div>
-    <div class="stat"><span>Income so far</span><b class="pos">${money(ai)}</b></div>
     <div class="stat"><span>Expense budget</span><b>${money(pe)}</b></div>
-    <div class="stat"><span>Spent so far</span><b class="neg">${money(ae)}</b></div>
   </div>
-  <div class="stat net ${net < 0 ? 'neg' : ''}"><span>Net so far (income minus spending)</span><b>${money(net)}</b><span>Planned net: ${money(pnet)}</span></div>
   <div class="stat" style="margin-top:10px"><div class="bar"><span>Expense budget used</span><b style="font-size:20px">${used}%</b></div>${bar(used, used > 100 ? 'over' : used >= 80 ? 'warn' : 'ok')}
   <span>${pe - ae >= 0 ? money(pe - ae) + ' left to spend' : money(ae - pe) + ' over the total budget'}</span></div>
   <h2>Over budget</h2>
@@ -166,28 +195,27 @@ function planRow(l) {
   const diff = inc ? a - l.planned : l.planned - a;
   const note = inc ? (diff >= 0 ? money(diff) + ' above target' : money(-diff) + ' to reach target')
                    : (diff >= 0 ? money(diff) + ' left' : money(-diff) + ' over budget');
-  return `<button class="row" data-act="editline" data-id="${l.id}"><div class="top"><b>${esc(l.name)}</b><span class="tag ${c}">${p}%</span></div>
-  ${bar(p, c)}<p>${inc ? 'Earned' : 'Spent'} ${money(a)} of ${money(l.planned)} · ${note}</p></button>`;
+  return `<button class="row f" data-act="editline" data-id="${l.id}"><span class="ic ${c}">${esc(l.name.trim().charAt(0).toUpperCase())}</span><div class="rb"><div class="top"><b>${esc(l.name)}</b><span class="tag ${c}">${p}%</span></div>
+  ${bar(p, c)}<p>${inc ? 'Earned' : 'Spent'} ${money(a)} of ${money(l.planned)} · ${note}</p></div></button>`;
 }
 
 function viewPlan() {
   const list = S.lines.filter(l => planFilter === 'all' || l.type === planFilter);
   const chip = (v, t) => `<button class="chip ${planFilter === v ? 'on' : ''}" data-f="${v}">${t}</button>`;
-  return `<div class="bar"><h2 style="margin:0">Budget plan</h2><button class="b" data-act="addline">Add item</button></div>
-  <p style="color:var(--mute);margin:6px 0 0">Planned amounts are per month. Progress shows ${monthLabel(month)}.</p>
-  ${monthPicker()}
+  return `${monthPicker()}
+  <div class="bar" style="margin-top:22px"><h2 style="margin:0">Items</h2><button class="b" data-act="addline">Add item</button></div>
+  <p style="color:var(--mute);margin:6px 0 0;font-size:14px">Planned amounts are per month. Progress shows ${monthLabel(month)}.</p>
   <div class="chips">${chip('all', 'All')}${chip('income', 'Income')}${chip('expense', 'Expenses')}</div>
   ${list.length ? list.map(planRow).join('') : '<div class="empty">Nothing here yet. Add an income or expense item to start planning.</div>'}`;
 }
 
 function viewRec() {
   const list = monthTx().sort((a, b) => b.date.localeCompare(a.date));
-  return `<div class="bar"><h2 style="margin:0">Records</h2><button class="b" data-act="addtx">Add record</button></div>
-  ${monthPicker()}
-  <div style="height:12px"></div>
+  return `${monthPicker()}
+  <div class="bar" style="margin:22px 0 12px"><h2 style="margin:0">Transactions</h2><button class="b" data-act="addtx">Add record</button></div>
   ${list.length ? list.map(t => { const l = line(t.lineId); const inc = l && l.type === 'income';
-    return `<div class="row"><div class="top"><b>${esc(l ? l.name : 'Deleted item')}</b><b class="${inc ? 'pos' : 'neg'}">${inc ? '+' : '-'}${money(t.amount)}</b></div>
-    <p>${t.date}${t.note ? ' · ' + esc(t.note) : ''}</p><div class="acts"><button class="b del" data-act="deltx" data-id="${t.id}">Delete</button></div></div>`; }).join('')
+    return `<div class="row f"><span class="ic ${inc ? 'ok' : 'over'}">${inc ? '↓' : '↑'}</span><div class="rb"><div class="top"><b>${esc(l ? l.name : 'Deleted item')}</b><b class="${inc ? 'pos' : 'neg'}">${inc ? '+' : '-'}${money(t.amount)}</b></div>
+    <p>${t.date}${t.note ? ' · ' + esc(t.note) : ''}</p><div class="acts"><button class="b del" data-act="deltx" data-id="${t.id}">Delete</button></div></div></div>`; }).join('')
     : '<div class="empty">No records for this month. Tap Add record when you earn or spend money.</div>'}`;
 }
 
@@ -258,7 +286,7 @@ async function seedLines() {
 
 $('#setBtn').onclick = () => {
   dlg(`<h3>Settings</h3>
-  <p style="color:var(--mute);margin:0">Signed in as ${esc(user ? user.email : '')}</p>
+  <p style="color:var(--mute);margin:0">Signed in as ${esc(user ? user.email.replace('@laislabonita.app', '') : '')}</p>
   <label>Resort name<input name="name" required value="${esc(local.name)}"></label>
   <label>Currency symbol<input name="cur" maxlength="4" required value="${esc(local.cur)}"></label>
   <div class="acts"><button type="button" class="b alt" id="smp">Load sample records</button><button type="button" class="b alt" id="exp">Download backup</button>
@@ -297,12 +325,13 @@ function showSetup() {
 
 function showAuth() {
   document.body.classList.add('out');
-  $('#app').innerHTML = `<form class="auth" id="af"><h2>Sign in</h2>
-  <label>Email<input name="email" type="email" required autocomplete="email"></label>
-  <label>Password<input name="password" type="password" minlength="6" required autocomplete="current-password"></label>
-  <div class="dacts" style="justify-content:flex-start"><button class="b">Sign in</button><button type="button" class="b alt" id="su">Create account</button></div></form>`;
+  $('#app').innerHTML = `<form class="auth" id="af"><div class="logo"><svg viewBox="0 0 64 64"><circle cx="32" cy="26" r="13" fill="#F2A93B"/><path d="M4 44q7-6 14 0t14 0 14 0 14 0" fill="none" stroke="#0E8C97" stroke-width="5" stroke-linecap="round"/><path d="M4 55q7-6 14 0t14 0 14 0 14 0" fill="none" stroke="#0A2F3F" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <h1>Welcome!</h1>
+  <input name="email" type="text" required placeholder="Username" aria-label="Username or email" autocomplete="username" autocapitalize="none">
+  <input name="password" type="password" minlength="6" required placeholder="Password" aria-label="Password" autocomplete="current-password">
+  <button class="b">Log in</button><button type="button" class="b ghost" id="su">Create</button></form>`;
   const form = $('#af');
-  const creds = () => Object.fromEntries(new FormData(form));
+  const creds = () => { const c = Object.fromEntries(new FormData(form)); c.email = c.email.trim().toLowerCase(); if (!c.email.includes('@')) c.email += '@laislabonita.app'; return c; };
   form.onsubmit = async e => {
     e.preventDefault();
     const { error } = await sb.auth.signInWithPassword(creds());

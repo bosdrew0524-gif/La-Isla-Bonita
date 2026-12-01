@@ -57,10 +57,16 @@ button.b.del{background:#E5484D1A;color:var(--over)}
 .chip.on{background:var(--ink);color:var(--bg)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:28px 28px 0 0;display:flex;justify-content:space-around;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #0b2a3a1f}
-nav button{background:none;border:0;padding:0;font:600 11px system-ui;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:80px}
+nav button{background:none;border:0;padding:0;font:600 11px system-ui;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px}
 nav button svg{width:44px;height:34px;padding:6px 11px;border-radius:99px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--teal)}
 nav button.on svg{background:linear-gradient(135deg,var(--teal),var(--aqua));color:#fff}
+.card2{background:var(--card);border-radius:22px;padding:4px 16px 16px;box-shadow:var(--shadow)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border:0}
+.kv span{color:var(--mute);font-size:14px}
+.kv b{text-align:right}
 .empty{color:var(--mute);padding:20px;text-align:center;border:2px dashed var(--line);border-radius:22px}
 dialog{border:0;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto auto 0;background:var(--card);color:var(--ink);animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -97,6 +103,7 @@ body.out main{margin-top:0}
 <nav>
 <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Dashboard</span></button>
 <button data-tab="plan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg><span>Budget</span></button>
+<button data-tab="drv"><svg viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg><span>Drivers</span></button>
 <button data-tab="rec"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Records</span></button>
 </nav>
 <dialog id="dlg"></dialog>
@@ -158,12 +165,12 @@ function dlg(html, ok) {
 }
 
 function render() {
-  const titles = { home: 'Dashboard', plan: 'Budget plan', rec: 'Records' };
+  const titles = { home: 'Dashboard', plan: 'Budget plan', drv: 'Revenue drivers', rec: 'Records' };
   $('#hname').textContent = titles[tab];
   $('#hsub').textContent = local.name;
   document.title = local.name + ' Budget';
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  $('#app').innerHTML = tab === 'home' ? viewHome() : tab === 'plan' ? viewPlan() : viewRec();
+  $('#app').innerHTML = tab === 'home' ? viewHome() : tab === 'plan' ? viewPlan() : tab === 'drv' ? viewDrv() : viewRec();
 }
 
 const monthPicker = () => `<div class="mp"><label>Month<input type="month" id="mo" value="${month}"></label></div>`;
@@ -269,6 +276,70 @@ const actions = {
   }
 };
 
+
+// ---------- Revenue drivers ----------
+const DRV_DEF = { rooms: 40, occ: 70, rate: 2000, gpr: 1.8, fbp: 100, afb: 600, covers: 2000, check: 1400 };
+function drvData(m) {
+  const all = S.drivers || {};
+  if (all[m]) return { ...DRV_DEF, ...all[m] };
+  const prev = Object.keys(all).filter(k => k < m).sort().pop();
+  return { ...DRV_DEF, ...(prev ? all[prev] : {}) };
+}
+function drvCalc(d, m) {
+  const [y, mo] = m.split('-').map(Number), days = new Date(y, mo, 0).getDate();
+  const nor = d.rooms * days, tor = nor * d.occ / 100, room = tor * d.rate;
+  const nog = tor * d.gpr, fb = nog * d.fbp / 100 * d.afb, ban = d.covers * d.check;
+  return { days, nor, tor, nog, room, fb, ban, total: room + fb + ban, revpar: nor ? room / nor : 0 };
+}
+const drvHero = c => `<div class="hero"><span>Projected revenue · ${monthLabel(month)}</span><b>${money(Math.round(c.total))}</b>
+  <div class="hsub"><div><small>Rooms</small><strong>${money(Math.round(c.room))}</strong></div><div><small>Food &amp; bev</small><strong>${money(Math.round(c.fb))}</strong></div><div><small>Banquet</small><strong>${money(Math.round(c.ban))}</strong></div></div></div>`;
+const drvDetails = c => {
+  const kv = (k, v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+  return kv('Room nights available (' + c.days + ' days)', Math.round(c.nor).toLocaleString()) + kv('Occupied rooms', Math.round(c.tor).toLocaleString())
+    + kv('Overnight guests', Math.round(c.nog).toLocaleString()) + kv('RevPAR (room revenue per available room)', money(Math.round(c.revpar)))
+    + kv('Room revenue', money(Math.round(c.room))) + kv('Food &amp; beverage revenue', money(Math.round(c.fb)))
+    + kv('Banquet revenue', money(Math.round(c.ban))) + kv('<b>Total revenue</b>', '<b>' + money(Math.round(c.total)) + '</b>');
+};
+function readDrv() {
+  const d = {};
+  document.querySelectorAll('[data-k]').forEach(i => { d[i.dataset.k] = Math.max(0, parseFloat(i.value) || 0); });
+  d.occ = Math.min(d.occ, 100); d.fbp = Math.min(d.fbp, 100);
+  return d;
+}
+function viewDrv() {
+  if (!S.driversOk) return `${monthPicker()}<div class="empty" style="margin-top:20px">The drivers table isn’t set up yet. Run <b>supabase-drivers.sql</b> in the Supabase SQL Editor, then reload the app.</div>`;
+  const d = drvData(month), c = drvCalc(d, month), cur = local.cur;
+  const f = (k, label) => `<label>${label}<input data-k="${k}" type="number" inputmode="decimal" min="0" step="any" value="${d[k]}"></label>`;
+  return `${monthPicker()}
+  <div id="drvHero">${drvHero(c)}</div>
+  <h2>Rooms</h2><div class="card2 g2">${f('rooms', 'Total rooms')}${f('occ', 'Occupancy %')}${f('rate', 'Avg room rate (' + cur + ')')}${f('gpr', 'Guests per room')}</div>
+  <h2>Food &amp; beverage</h2><div class="card2 g2">${f('fbp', '% of guests dining')}${f('afb', 'Spend per guest (' + cur + ')')}</div>
+  <h2>Banquet &amp; venue</h2><div class="card2 g2">${f('covers', 'Covers per month')}${f('check', 'Avg check per cover (' + cur + ')')}</div>
+  <h2>Calculated</h2><div class="card2" id="drvOut">${drvDetails(c)}</div>
+  <div class="acts" style="margin-top:16px"><button class="b" data-act="savedrv">Save drivers</button><button class="b alt" data-act="applydrv">Use as income plan</button></div>
+  <p style="color:var(--mute);font-size:13px">Revenue = rooms × days × occupancy × rate, plus guests × dining % × spend, plus covers × check. “Use as income plan” sets the monthly targets for Room Bookings, Restaurant &amp; Bar and Events &amp; Tours.</p>`;
+}
+actions.savedrv = async () => {
+  const d = readDrv();
+  chk(await sb.from('drivers').upsert({ user_id: user.id, month, data: d }, { onConflict: 'user_id,month' }));
+  S.drivers[month] = d; toast('Drivers saved for ' + monthLabel(month) + '.');
+};
+actions.applydrv = async () => {
+  await actions.savedrv();
+  const c = drvCalc(readDrv(), month);
+  for (const [name, amt] of [['Room Bookings', c.room], ['Restaurant & Bar', c.fb], ['Events & Tours', c.ban]]) {
+    const planned = Math.round(amt), l = S.lines.find(x => x.type === 'income' && x.name.toLowerCase() === name.toLowerCase());
+    if (l) { chk(await sb.from('budget_lines').update({ planned }).eq('id', l.id)); l.planned = planned; }
+    else { S.lines.push(fl(chk(await sb.from('budget_lines').insert({ name, type: 'income', planned }).select().single()))); }
+  }
+  toast('Income plan updated from drivers.');
+};
+document.addEventListener('input', e => {
+  if (!e.target.dataset || !e.target.dataset.k) return;
+  const c = drvCalc(readDrv(), month);
+  $('#drvHero').innerHTML = drvHero(c); $('#drvOut').innerHTML = drvDetails(c);
+});
+
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
   if (a && actions[a.dataset.act]) { Promise.resolve(actions[a.dataset.act](a.dataset.id)).catch(() => {}); return; }
@@ -351,6 +422,9 @@ async function loadAll() {
   S.lines = lines.map(fl);
   if (!S.lines.length) await seedLines();
   S.tx = chk(await sb.from('records').select('*')).map(ft);
+  const dr = await sb.from('drivers').select('*');
+  S.drivers = {}; S.driversOk = !dr.error;
+  if (!dr.error) dr.data.forEach(r => { S.drivers[r.month] = r.data; });
 }
 
 async function start() {
